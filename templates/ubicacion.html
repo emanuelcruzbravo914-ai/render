@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ubicación | ACTIVATE + CHIMAL</title>
+    <!-- Fuente moderna de Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;800&display=swap" rel="stylesheet">
+
+    <style>
+        /* Configuración general */
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Montserrat', sans-serif;
+            background-color: #0f172a;
+            background-image: linear-gradient(rgba(15, 23, 42, 0.75), rgba(15, 23, 42, 0.85)), url('static/imagenes/fondoprin.jpg');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+            color: #1e293b;
+            line-height: 1.6;
+        }
+
+        /* Barra Superior (Header) */
+        .titu-prin {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            background-color: #0f172a;
+            padding: 15px 30px;
+            border-bottom: 4px solid #10b981;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.3);
+        }
+
+        .logo-titulo {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .titu-prin img.logo {
+            height: 45px;
+            width: auto;
+            border-radius: 5px;
+        }
+
+        .titu-prin h1.titulo-marca {
+            font-size: 24px;
+            font-weight: 800;
+            color: #ffffff;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+        }
+
+        .titu-prin h1.titulo-marca span {
+            color: #10b981;
+        }
+
+        /* Botón Volver al Inicio */
+        .btn-ini {
+            /* Alineación y centrado interno */
+            display: inline-flex;
+            align-items: center;      /* Centra verticalmente texto e imagen */
+            justify-content: center;  /* Centra horizontalmente el contenido */
+            gap: 10px;                /* Espacio entre el texto y la imagen */
+
+            /* Espaciado y forma */
+            padding: 10px 20px;
+            border-radius: 30px;      /* Bordes redondeados tipo píldora */
+            
+            /* Colores y tipografía */
+            background-color: #2563eb; /* Azul moderno (puedes cambiarlo) */
+            color: #ffffff;
+            font-family: system-ui, -apple-system, sans-serif;
+            font-size: 16px;
+            font-weight: 600;
+            text-decoration: none;    /* Quita el subrayado del enlace */
+
+            /* Sombra y animación suave */
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            transition: background-color 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease;
+        }
+
+        /* Efecto al pasar el cursor */
+        .btn-ini:hover {
+            background-color: #1d4ed8;
+            transform: translateY(-2px); /* Se eleva ligeramente */
+            box-shadow: 0 6px 12px rgba(0, 0, 0, 0.15);
+        }
+
+        /* Efecto al hacer clic */
+        .btn-ini:active {
+            transform: translateY(0);
+        }
+
+        /* Menú de Navegación */
+        .menu-prin {
+            background-color: #1e293b;
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 15px;
+            padding: 12px 20px;
+            box-shadow: 0 2px 6px rgba(0, 0, 0, 0.2);
+        }
+
+        .menu-prin a {
+            font-size: 14px;
+            font-weight: 600;
+            color: #f8fafc;
+            padding: 8px 16px;
+            text-decoration: none;
+            border-radius: 5px;
+            transition: all 0.3s ease;
+        }
+
+        .menu-prin a:hover {
+            background-color: #10b981;
+            color: #0f172a;
+        }
+
+        /* Contenedor Principal */
+        .contenedor-principal {
+            max-width: 900px;
+            margin: 30px auto;
+            background-color: rgba(255, 255, 255, 0.95);
+            padding: 35px;
+            border-radius: 12px;
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.4);
+        }
+
+        .titulo-deportivo {
+            text-align: center;
+            color: #0f172a;
+            font-size: 32px;
+            font-weight: 800;
+            margin-bottom: 5px;
+            text-transform: uppercase;
+        }
+
+        .subtitulo-lema {
+            text-align: center;
+            color: #059669;
+            font-size: 18px;
+            font-weight: 600;
+            margin-bottom: 25px;
+        }
+
+        h2 {
+            color: #0f172a;
+            font-size: 20px;
+            margin-top: 20px;
+            margin-bottom: 12px;
+            border-left: 5px solid #f97316;
+            padding-left: 10px;
+        }
+
+        /* Contenedor responsivo para el mapa */
+        .mapa-contenedor {
+            width: 100%;
+            border-radius: 10px;
+            overflow: hidden;
+            border: 3px solid #cbd5e1;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+            margin-top: 15px;
+            margin-bottom: 25px;
+        }
+
+        .mapa-contenedor iframe {
+            width: 100%;
+            height: 420px;
+            display: block;
+            border: 0;
+        }
+
+        /* Caja de detalles de ubicación */
+        .caja-info {
+            background-color: #f1f5f9;
+            border-left: 4px solid #10b981;
+            padding: 15px 20px;
+            border-radius: 6px;
+            color: #334155;
+            font-size: 15px;
+        }
+
+        /* Caja y botón para dejar opinión */
+        .caja-opinion {
+            background-color: #ecfdf5;
+            border: 1px solid #10b981;
+            padding: 20px;
+            border-radius: 8px;
+            color: #065f46;
+            font-size: 15px;
+            text-align: center;
+            margin-top: 25px;
+        }
+
+        .btn-opinion {
+            display: inline-block;
+            margin-top: 10px;
+            background-color: #f97316;
+            color: #ffffff;
+            padding: 12px 28px;
+            border-radius: 6px;
+            text-decoration: none;
+            font-weight: 800;
+            font-size: 15px;
+            transition: background-color 0.2s ease, transform 0.2s ease;
+        }
+
+        .btn-opinion:hover {
+            background-color: #ea580c;
+            transform: translateY(-2px);
+        }
+
+        /* Pie de página */
+        footer {
+            text-align: center;
+            padding: 20px;
+            color: #cbd5e1;
+            font-size: 14px;
+        }
+
+        footer img {
+            height: 40px;
+            margin-top: 10px;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Encabezado -->
+    <header class="titu-prin">
+        <div class="logo-titulo">
+            <img style="height: 90px; width: 90px; margin-right: 100px;" src="static/imagenes/logo.jpg" alt="Logo" class="logo">
+            <h1 class="titulo-marca">UBICACIÓN <span>|</span> CHIMAL</h1>
+        </div>
+
+        <!-- Botón para volver al inicio -->
+        <a href="/" class="btn-ini">
+            <span>Inicio</span>
+        </a>
+    </header>
+
+    <!-- Menú de navegación -->
+    <nav class="menu-prin">
+        <a href="/">Inicio</a>
+        <a href="/horarios">Horarios</a>
+        <a href="/dis_tall">Disciplinas y Talleres</a>
+        <a href="/torn_comp">Torneos y Competiciones</a>
+    </nav>
+
+    <!-- Contenido Principal -->
+    <main class="contenedor-principal">
+        <h1 class="titulo-deportivo">Deportivo Tepalcates</h1>
+        <p class="subtitulo-lema">¿Cómo llegar a nuestras instalaciones?</p>
+
+        <h2>Mapa de Ubicación</h2>
+        <p>Nos encontramos en la Unidad Deportiva "El Tepalcate", Chimalhuacán, Estado de México. Consulta el mapa interactivo para trazar tu ruta:</p>
+
+        #Mapa
+        <div class="mapa-contenedor">
+            <iframe 
+                src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3762.298788932819!2d-98.94083082396656!3d19.442680481839236!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x85d1e3f7b4138ef3%3A0xa071c8d60f5413cb!2sUnidad%20Deportiva%20%22El%20Tepalcate%22!5e0!3m2!1ses!2smx!4v1794539669444!5m2!1ses!2smx" 
+                allowfullscreen="" 
+                loading="lazy" 
+                referrerpolicy="strict-origin-when-cross-origin">
+            </iframe>
+        </div>
+
+        <div class="caja-info">
+            <strong>📍 Referencia:</strong> Unidad Deportiva "El Tepalcate", Chimalhuacán, Méx.<br>
+            <strong>👟 Recomendación:</strong> Acude con ropa cómoda y deportiva para disfrutar de las canchas y áreas recreativas.
+        </div>
+
+        <div class="caja-opinion">
+            <strong>💬 ¿Tienes alguna sugerencia o comentario sobre el deportivo?</strong><br>
+            Tu opinión nos ayuda a mejorar:<br>
+            <a href="/opinion" class="btn-opinion">Deja tu opinión</a>
+        </div>
+    </main>
+
+    #Pie de página 
+    <footer>
+        <p> Actívate + Chimal</p>
+        <img style="height: 100px; width: 100px; border-radius: 8px; margin-top: 10px;" src="static/imagenes/logo_emp.jpg" alt="Diamont Company"> 
+    </footer>
+
+</body>
+</html>

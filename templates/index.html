@@ -1,0 +1,473 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ACTIVATE + CHIMAL | Deportivo Tepalcates</title>
+    <!-- Fuente moderna de Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;800&display=swap" rel="stylesheet">
+
+    <style>
+        /* Configuración general */
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Montserrat', sans-serif;
+            background-color: #0f172a;
+            background-image: linear-gradient(rgba(15, 23, 42, 0.75), rgba(15, 23, 42, 0.85)), url('static/imagenes/fondoprin.jpg');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+            color: #1e293b;
+            line-height: 1.6;
+        }
+
+        /* Barra Superior (Header) */
+        .titu-prin {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            background-color: #0f172a;
+            padding: 15px 30px;
+            border-bottom: 4px solid #10b981;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.3);
+        }
+
+        .logo-titulo {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .titu-prin img.logo {
+            height: 45px;
+            width: auto;
+            border-radius: 5px;
+        }
+
+        .titu-prin h1.titulo-marca {
+            font-size: 24px;
+            font-weight: 800;
+            color: #ffffff;
+            letter-spacing: 1px;
+        }
+
+        .titu-prin h1.titulo-marca span {
+            color: #10b981;
+        }
+
+        /* Botón Iniciar Sesión */
+        .btn-ini {
+            display: inline-flex;
+            justify-content: center;
+            align-items: center;
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            background-color: #f0f0f0;
+            border: 2px solid #007bff;
+            text-decoration: none;
+            overflow: hidden;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+        }
+        .btn-ini img {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            object-fit: cover;
+        }
+        .btn-ini:hover {
+            transform: scale(1.05);
+            box-shadow: 0 6px 12px rgba(0, 0, 0, 0.15);
+        }
+
+        /* Menú de Navegación */
+        .menu-prin {
+            background-color: #1e293b;
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 15px;
+            padding: 12px 20px;
+            box-shadow: 0 2px 6px rgba(0, 0, 0, 0.2);
+        }
+
+        .menu-prin a {
+            font-size: 14px;
+            font-weight: 600;
+            color: #f8fafc;
+            padding: 8px 16px;
+            text-decoration: none;
+            border-radius: 5px;
+            transition: all 0.3s ease;
+        }
+
+        .menu-prin a:hover {
+            background-color: #10b981;
+            color: #0f172a;
+        }
+
+        /* Contenedor Principal */
+        .contenedor-principal {
+            max-width: 900px;
+            margin: 30px auto;
+            background-color: rgba(255, 255, 255, 0.95);
+            padding: 35px;
+            border-radius: 12px;
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.4);
+        }
+
+        /* Títulos y Textos */
+        .titulo-deportivo {
+            text-align: center;
+            color: #0f172a;
+            font-size: 32px;
+            font-weight: 800;
+            margin-bottom: 5px;
+            text-transform: uppercase;
+        }
+
+        .subtitulo-lema {
+            text-align: center;
+            color: #059669;
+            font-size: 18px;
+            font-weight: 600;
+            margin-bottom: 25px;
+        }
+
+        h2 {
+            color: #0f172a;
+            font-size: 20px;
+            margin-top: 25px;
+            margin-bottom: 10px;
+            border-left: 5px solid #f97316;
+            padding-left: 10px;
+        }
+
+        p {
+            margin-bottom: 15px;
+            color: #334155;
+        }
+
+        /* Listas estilizadas */
+        ul.lista-deportes {
+            margin-left: 20px;
+            margin-bottom: 20px;
+            color: #334155;
+        }
+
+        ul.lista-deportes li {
+            margin-bottom: 8px;
+        }
+
+        /* Etiquetas para las disciplinas */
+        .grid-disciplinas {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-top: 10px;
+            margin-bottom: 20px;
+        }
+
+        .etiqueta-deporte {
+            background-color: #e2e8f0;
+            color: #0f172a;
+            padding: 8px 15px;
+            border-radius: 20px;
+            font-weight: 600;
+            font-size: 14px;
+            border: 1px solid #cbd5e1;
+        }
+
+        /* Caja de mensaje final */
+        .caja-mensaje {
+            background-color: #ecfdf5;
+            border: 1px solid #10b981;
+            padding: 20px;
+            border-radius: 8px;
+            margin-top: 25px;
+            text-align: center;
+        }
+
+        .caja-mensaje h2 {
+            border: none;
+            padding: 0;
+            margin-top: 0;
+            color: #065f46;
+        }
+
+        /* Caja y botón para dejar opinión */
+        .caja-opinion {
+            background-color: #f8fafc;
+            border: 1px solid #cbd5e1;
+            padding: 20px;
+            border-radius: 8px;
+            color: #334155;
+            font-size: 15px;
+            text-align: center;
+            margin-top: 25px;
+        }
+
+        .btn-opinion {
+            display: inline-block;
+            margin-top: 10px;
+            background-color: #f97316;
+            color: #ffffff;
+            padding: 12px 28px;
+            border-radius: 6px;
+            text-decoration: none;
+            font-weight: 800;
+            font-size: 15px;
+            transition: background-color 0.2s ease, transform 0.2s ease;
+        }
+
+        .btn-opinion:hover {
+            background-color: #ea580c;
+            transform: translateY(-2px);
+        }
+
+        /* Pie de página */
+        footer {
+            text-align: center;
+            padding: 20px;
+            color: #cbd5e1;
+            font-size: 14px;
+        }
+
+        footer img {
+            height: 40px;
+            margin-top: 10px;
+        }
+
+        /* --- ESTILOS DEL MODAL (VENTANA EMERGENTE) --- */
+        .modal-overlay {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(15, 23, 42, 0.75);
+            z-index: 1000;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .modal-content {
+            background-color: #ffffff;
+            padding: 30px;
+            border-radius: 10px;
+            width: 90%;
+            max-width: 360px;
+            position: relative;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.3);
+            border-top: 5px solid #10b981;
+        }
+
+        .modal-content h3 {
+            color: #0f172a;
+            margin-bottom: 5px;
+            text-align: center;
+        }
+
+        .btn-cerrar {
+            position: absolute;
+            top: 10px;
+            right: 15px;
+            font-size: 24px;
+            cursor: pointer;
+            color: #64748b;
+            font-weight: bold;
+        }
+
+        .btn-cerrar:hover {
+            color: #0f172a;
+        }
+
+        .form-login {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+            margin-top: 15px;
+        }
+
+        .campo {
+            display: flex;
+            flex-direction: column;
+            gap: 5px;
+            font-size: 14px;
+            font-weight: 600;
+            color: #334155;
+        }
+
+        .campo input {
+            padding: 10px 12px;
+            border: 1px solid #cbd5e1;
+            border-radius: 6px;
+            font-family: inherit;
+        }
+
+        .campo input:focus {
+            outline: none;
+            border-color: #10b981;
+        }
+
+        .btn-enviar {
+            background-color: #10b981;
+            color: #ffffff;
+            border: none;
+            padding: 12px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-weight: 600;
+            font-size: 15px;
+            transition: background-color 0.2s;
+        }
+
+        .btn-enviar:hover {
+            background-color: #059669;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Encabezado -->
+    <header class="titu-prin">
+        <div class="logo-titulo">
+            <img style="height: 90px; width: 90px; margin-right: 100px;" src="static/imagenes/logo.jpg" alt="Logo" class="logo">
+            <h1 class="titulo-marca">ACTIVATE <span>+</span> CHIMAL</h1>
+        </div>
+
+        <!-- Botón que abre el modal -->
+        <a href="#" class="btn-ini" onclick="abrirModal(event)">
+            <img src="static/imagenes/usuario.jpg" alt="usuario">
+        </a>
+    </header>
+
+    <!-- Menú de navegación -->
+    <nav class="menu-prin">
+        <a href="/ubicacion">Ubicación</a>
+        <a href="/horarios">Horarios</a>
+        <a href="/dis_tall">Disciplinas y Talleres</a>
+        <a href="/torn_comp">Torneos y Competiciones</a>
+    </nav>
+
+    <!-- Ventana emergente (Modal) -->
+    <div id="modalLogin" class="modal-overlay">
+        <div class="modal-content">
+            <span class="btn-cerrar" onclick="cerrarModal()">&times;</span>
+            <h3>Iniciar Sesión</h3>
+            
+            <form action="/login" method="POST" class="form-login">
+                <div class="campo">
+                    <label for="usuario">Usuario o Correo:</label>
+                    <input type="text" id="usuario" name="usuario" placeholder="Tu usuario" required>
+                </div>
+                
+                <div class="campo">
+                    <label for="password">Contraseña:</label>
+                    <input type="password" id="password" name="password" placeholder="••••••••" required>
+                </div>
+
+                <button type="submit" class="btn-enviar">Entrar</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Contenido Principal -->
+    <main class="contenedor-principal">
+<h1 class="titulo-deportivo">Deportivo Tepalcates</h1>
+        <p class="subtitulo-lema">At Tepalcates, we get active for an addiction-free future!</p>
+
+        <p>
+            Sports are a tool to prevent addictions and build a healthier community. At Tepalcates, we promote physical activity as a positive alternative so that children and youth can make the most of their free time, develop their skills, and choose a healthy lifestyle.
+        </p>
+
+        <img style="display: block; width: 60%; margin: 20px auto; border-radius: 8px;" src="static/imagenes/cancha11.jpg" alt="Deportivo Tepalcates Court">
+
+        <h2>Why is it important to play sports?</h2>
+        <p>
+            Sports help keep our body and mind healthy. In addition to improving our physical condition, they allow us to develop discipline, responsibility, confidence, and teamwork.
+        </p>
+        <p>
+            Playing a sport is an excellent way to make the most of our free time, socialize with others, and stay away from situations that can harm our health, such as the use of drugs, alcohol, and tobacco.
+        </p>
+
+        <h2>How do sports help prevent addictions?</h2>
+        <ul class="lista-deportes">
+            <li><strong>Keeps our minds busy:</strong> allows us to spend our time on positive activities.</li>
+            <li><strong>Improves our health:</strong> strengthens our body and well-being.</li>
+            <li><strong>Develops discipline:</strong> teaches us to set goals and work hard to achieve them.</li>
+            <li><strong>Fosters good friendships:</strong> helps us connect with people who share our interests.</li>
+            <li><strong>Strengthens self-esteem:</strong> allows us to recognize our abilities and achievements.</li>
+            <li><strong>Promotes healthy decisions:</strong> motivates us to take care of our future.</li>
+        </ul>
+
+        <h2>Benefits of playing sports</h2>
+        <ul class="lista-deportes">
+            <li><strong>Physical health:</strong> strengthens muscles, bones, and the heart.</li>
+            <li><strong>Emotional well-being:</strong> helps manage stress and improve mood.</li>
+            <li><strong>Socializing:</strong> fosters respect, friendship, and camaraderie.</li>
+            <li><strong>Self-improvement:</strong> helps set goals and develop perseverance.</li>
+        </ul>
+
+        <h2>What can you practice?</h2>
+        <div class="grid-disciplinas">
+            <span class="etiqueta-deporte">⚽ Soccer</span>
+            <span class="etiqueta-deporte">🏀 Basketball</span>
+            <span class="etiqueta-deporte">🏐 Volleyball</span>
+            <span class="etiqueta-deporte">🥊 Boxing</span>
+            <span class="etiqueta-deporte">🏊 Swimming</span>
+            <span class="etiqueta-deporte">🚴 Cycling</span>
+            <span class="etiqueta-deporte">🏃 Track & Field</span>
+        </div>
+
+        <div class="caja-mensaje">
+            <h2>Our message</h2>
+            <p>
+                At Actívate Tepalcates, we believe sports can transform lives. We want to motivate children and youth to discover their skills, make the most of their free time, and build healthy habits.
+                <br><strong>Get active at Tepalcates, play sports, and build an addiction-free future!</strong>
+            </p>
+        </div>
+            </p>
+        </div>
+
+        <div class="caja-opinion">
+            <strong>💬 ¿Tienes alguna sugerencia o comentario sobre el deportivo?</strong><br>
+            Tu opinión nos ayuda a mejorar:<br>
+            <a href="/opinion" class="btn-opinion">Deja tu opinión</a>
+        </div>
+    </main>
+
+    <!-- Pie de página -->
+    <footer>
+        <p>Actívate + Chimal</p>
+        <img style="height: 100px; width: 100px; border-radius: 8px; margin-top: 10px;" src="static/imagenes/logo_emp.jpg" alt="Diamont Company"> 
+    </footer>
+
+    <!-- Scripts -->
+    <script>
+        function abrirModal(event) {
+            event.preventDefault();
+            document.getElementById('modalLogin').style.display = 'flex';
+        }
+
+        function cerrarModal() {
+            document.getElementById('modalLogin').style.display = 'none';
+        }
+
+        window.onclick = function(event) {
+            const modal = document.getElementById('modalLogin');
+            if (event.target === modal) {
+                modal.style.display = 'none';
+            }
+        }
+    </script>
+
+</body>
+</html>

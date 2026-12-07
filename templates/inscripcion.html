@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Inscripción | ACTIVATE + CHIMAL</title>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;800&display=swap" rel="stylesheet">
+    <style>
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body {
+            font-family: 'Montserrat', sans-serif;
+            background-color: #0f172a;
+            background-image: linear-gradient(rgba(15, 23, 42, 0.75), rgba(15, 23, 42, 0.85)), url('static/imagenes/fondoprin.jpg');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+            color: #1e293b;
+            line-height: 1.6;
+        }
+        .titu-prin {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            background-color: #0f172a;
+            padding: 15px 30px;
+            border-bottom: 4px solid #10b981;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.3);
+        }
+        .logo-titulo { display: flex; align-items: center; gap: 15px; }
+        .titu-prin img.logo { height: 45px; width: auto; border-radius: 5px; }
+        .titu-prin h1.titulo-marca { font-size: 24px; font-weight: 800; color: #ffffff; letter-spacing: 1px; text-transform: uppercase; }
+        .titu-prin h1.titulo-marca span { color: #10b981; }
+        /* Botón Volver al Inicio */
+        .btn-ini {
+            /* Alineación y centrado interno */
+            display: inline-flex;
+            align-items: center;      /* Centra verticalmente texto e imagen */
+            justify-content: center;  /* Centra horizontalmente el contenido */
+            gap: 10px;                /* Espacio entre el texto y la imagen */
+
+            /* Espaciado y forma */
+            padding: 10px 20px;
+            border-radius: 30px;      /* Bordes redondeados tipo píldora */
+            
+            /* Colores y tipografía */
+            background-color: #2563eb; /* Azul moderno (puedes cambiarlo) */
+            color: #ffffff;
+            font-family: system-ui, -apple-system, sans-serif;
+            font-size: 16px;
+            font-weight: 600;
+            text-decoration: none;    /* Quita el subrayado del enlace */
+
+            /* Sombra y animación suave */
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            transition: background-color 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease;
+        }
+
+        /* Efecto al pasar el cursor */
+        .btn-ini:hover {
+            background-color: #1d4ed8;
+            transform: translateY(-2px); /* Se eleva ligeramente */
+            box-shadow: 0 6px 12px rgba(0, 0, 0, 0.15);
+        }
+
+        /* Efecto al hacer clic */
+        .btn-ini:active {
+            transform: translateY(0);
+        }
+        .menu-prin {
+            background-color: #1e293b;
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 15px;
+            padding: 12px 20px;
+        }
+        .menu-prin a {
+            font-size: 14px;
+            font-weight: 600;
+            color: #f8fafc;
+            padding: 8px 16px;
+            text-decoration: none;
+            border-radius: 5px;
+        }
+        .menu-prin a:hover { background-color: #10b981; color: #0f172a; }
+        .contenedor-principal {
+            max-width: 800px;
+            margin: 30px auto;
+            background-color: rgba(255, 255, 255, 0.95);
+            padding: 35px;
+            border-radius: 12px;
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.4);
+        }
+        .titulo-deportivo { text-align: center; color: #0f172a; font-size: 30px; font-weight: 800; margin-bottom: 5px; text-transform: uppercase; }
+        .subtitulo-lema { text-align: center; color: #059669; font-size: 17px; font-weight: 600; margin-bottom: 25px; }
+        .alerta-exito {
+            background-color: #ecfdf5;
+            border: 2px solid #10b981;
+            color: #065f46;
+            padding: 15px;
+            border-radius: 8px;
+            text-align: center;
+            margin-bottom: 20px;
+            font-weight: 600;
+        }
+        .caja-formulario {
+            background-color: #f8fafc;
+            border: 1px solid #cbd5e1;
+            border-top: 5px solid #f97316;
+            border-radius: 10px;
+            padding: 25px;
+        }
+        .form-inscripcion { display: flex; flex-direction: column; gap: 15px; max-width: 500px; margin: 0 auto; }
+        .campo { display: flex; flex-direction: column; gap: 6px; font-size: 14px; font-weight: 600; color: #334155; }
+        .campo input, .campo select { padding: 10px 12px; border: 1px solid #cbd5e1; border-radius: 6px; font-family: inherit; font-size: 14px; background-color: #ffffff; }
+        .campo input:focus, .campo select:focus { outline: none; border-color: #10b981; }
+        .nota-archivo { font-size: 12px; color: #64748b; font-weight: 400; }
+        .btn-enviar { background-color: #10b981; color: #ffffff; border: none; padding: 13px; border-radius: 6px; cursor: pointer; font-weight: 700; font-size: 15px; margin-top: 10px; }
+        .btn-enviar:hover { background-color: #059669; }
+        .caja-opinion { background-color: #ecfdf5; border: 1px solid #10b981; padding: 20px; border-radius: 8px; color: #065f46; font-size: 15px; text-align: center; margin-top: 25px; }
+        .btn-opinion { display: inline-block; margin-top: 10px; background-color: #f97316; color: #ffffff; padding: 12px 28px; border-radius: 6px; text-decoration: none; font-weight: 800; font-size: 15px; }
+        footer { text-align: center; padding: 20px; color: #cbd5e1; font-size: 14px; }
+    </style>
+</head>
+<body>
+    <header class="titu-prin">
+        <div class="logo-titulo">
+            <img style="height: 90px; width: 90px; margin-right: 100px;" src="static/imagenes/logo.jpg" alt="Logo" class="logo">
+            <h1 class="titulo-marca">INSCRIPCIONES <span>|</span> CHIMAL</h1>
+        </div>
+
+        <a href="/" class="btn-ini">
+            <span>Inicio</span>
+        </a>
+    </header>
+
+    <nav class="menu-prin">
+        <a href="/">Inicio</a>
+        <a href="/ubicacion">Ubicación</a>
+        <a href="/horarios">Horarios</a>
+        <a href="/dis_tall">Disciplinas y Talleres</a>
+        <a href="/torn_comp">Torneos y Competiciones</a>
+    </nav>
+
+    <main class="contenedor-principal">
+        <h1 class="titulo-deportivo">Registro Deportivo</h1>
+        <p class="subtitulo-lema">Completa tus datos y adjunta tu certificado médico para inscribirte</p>
+
+        {% if exito %}
+        <div class="alerta-exito">
+            ✅ ¡Inscripción enviada correctamente! Tu certificado médico ya fue recibido por la administración.
+        </div>
+        {% endif %}
+
+        <div class="caja-formulario">
+            <form action="/inscribir" method="POST" enctype="multipart/form-data" class="form-inscripcion">
+                <div class="campo">
+                    <label for="nombre">Nombre completo:</label>
+                    <input type="text" id="nombre" name="nombre" placeholder="Ej. Juan Pérez López" required>
+                </div>
+
+                <div class="campo">
+                    <label for="edad">Edad:</label>
+                    <input type="number" id="edad" name="edad" min="5" max="99" placeholder="Ej. 16" required>
+                </div>
+
+                <div class="campo">
+                    <label for="telefono">Teléfono de contacto:</label>
+                    <input type="tel" id="telefono" name="telefono" placeholder="Ej. 55 1234 5678" required>
+                </div>
+
+                <div class="campo">
+                    <label for="deporte">Disciplina o Taller:</label>
+                    <select id="deporte" name="deporte" required>
+                        <option value="">-- Selecciona una opción --</option>
+                        <option value="Fútbol">⚽ Fútbol</option>
+                        <option value="Basquetbol">🏀 Basquetbol</option>
+                        <option value="Voleibol">🏐 Voleibol</option>
+                        <option value="Boxeo">🥊 Boxeo</option>
+                        <option value="Atletismo">🏃 Atletismo</option>
+                        <option value="Taller de Prevención">🧠 Taller de Prevención</option>
+                    </select>
+                </div>
+
+                <div class="campo">
+                    <label for="certificado">Certificado Médico Escaneado:</label>
+                    <input type="file" id="certificado" name="certificado" accept=".pdf,.jpg,.jpeg,.png" required>
+                    <span class="nota-archivo">Formatos aceptados: PDF, JPG o PNG.</span>
+                </div>
+
+                <button type="submit" class="btn-enviar">Enviar Inscripción</button>
+            </form>
+        </div>
+
+        <div class="caja-opinion">
+            <strong>💬 ¿Tienes alguna sugerencia o comentario sobre el deportivo?</strong><br>
+            Tu opinión nos ayuda a mejorar:<br>
+            <a href="/opinion" class="btn-opinion">Deja tu opinión</a>
+        </div>
+    </main>
+
+    <footer>
+        <p>Actívate + Chimal</p>
+        <img style="height: 100px; width: 100px; border-radius: 8px; margin-top: 10px;" src="static/imagenes/logo_emp.jpg" alt="Diamont Company"> 
+    </footer>
+</body>
+</html>

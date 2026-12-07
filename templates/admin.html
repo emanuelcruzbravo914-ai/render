@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Panel Administrador | ACTIVATE + CHIMAL</title>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;800&display=swap" rel="stylesheet">
+    <style>
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+
+        body {
+            font-family: 'Montserrat', sans-serif;
+            background-color: #0f172a;
+            background-image: linear-gradient(rgba(15, 23, 42, 0.75), rgba(15, 23, 42, 0.85)), url('static/imagenes/fondoprin.jpg');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+            color: #1e293b;
+            line-height: 1.6;
+        }
+
+        .titu-prin {
+            display: flex; align-items: center; justify-content: space-between;
+            background-color: #0f172a; padding: 15px 30px; border-bottom: 4px solid #10b981;
+        }
+        .titu-prin h1 { font-size: 22px; font-weight: 800; color: #ffffff; text-transform: uppercase; }
+        .titu-prin h1 span { color: #10b981; }
+        .btn-salir {
+            background-color: #ef4444; color: #ffffff; padding: 10px 18px;
+            border-radius: 6px; text-decoration: none; font-weight: 600; font-size: 14px;
+        }
+        .contenedor { max-width: 1000px; margin: 30px auto; padding: 0 20px; }
+        .seccion-admin {
+            background-color: #ffffff; padding: 25px; border-radius: 12px;
+            margin-bottom: 25px; box-shadow: 0 6px 20px rgba(0, 0, 0, 0.3);
+        }
+        h2 { color: #0f172a; font-size: 20px; margin-bottom: 15px; border-left: 5px solid #f97316; padding-left: 10px; }
+        .form-fila { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 20px; }
+        .form-fila input { padding: 10px; border: 1px solid #cbd5e1; border-radius: 6px; font-family: inherit; flex: 1; min-width: 180px; }
+        .btn-agregar { background-color: #10b981; color: #ffffff; border: none; padding: 10px 20px; border-radius: 6px; font-weight: 700; cursor: pointer; }
+        table { width: 100%; border-collapse: collapse; margin-top: 10px; }
+        th { background-color: #1e293b; color: #ffffff; padding: 12px; text-align: left; font-size: 14px; }
+        td { padding: 12px; border-bottom: 1px solid #e2e8f0; font-size: 14px; }
+        .btn-eliminar { background-color: #ef4444; color: #ffffff; padding: 6px 12px; border-radius: 4px; text-decoration: none; font-size: 12px; font-weight: 700; }
+        .btn-ver { background-color: #3b82f6; color: #ffffff; padding: 6px 12px; border-radius: 4px; text-decoration: none; font-size: 12px; font-weight: 700; }
+    </style>
+</head>
+<body>
+    <header class="titu-prin">
+        <h1>PANEL ADMINISTRADOR <span>|</span> CHIMAL</h1>
+        <a href="/logout" class="btn-salir">Cerrar Sesión</a>
+    </header>
+
+    <main class="contenedor">
+        <!-- Sección 1: Horarios -->
+        <div class="seccion-admin">
+            <h2>⏰ Administrar Horarios</h2>
+            <form action="/agregar_horario" method="POST" class="form-fila">
+                <input type="text" name="deporte" placeholder="Disciplina (Ej. Fútbol)" required>
+                <input type="text" name="dias" placeholder="Días (Ej. Lunes y Miércoles)" required>
+                <input type="text" name="hora" placeholder="Horario (Ej. 16:00 - 18:00)" required>
+                <button type="submit" class="btn-agregar">+ Agregar Horario</button>
+            </form>
+            <table>
+                <thead>
+                    <tr><th>Disciplina</th><th>Días</th><th>Horario</th><th>Acción</th></tr>
+                </thead>
+                <tbody>
+                    {% for h in horarios %}
+                    <tr>
+                        <td><strong>{{ h.deporte }}</strong></td>
+                        <td>{{ h.dias }}</td>
+                        <td>{{ h.hora }}</td>
+                        <td><a href="/eliminar_horario/{{ h.id }}" class="btn-eliminar">Eliminar</a></td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+
+        <!-- Sección 2: Torneos -->
+        <div class="seccion-admin">
+            <h2>🏆 Administrar Torneos</h2>
+            <form action="/agregar_torneo" method="POST" class="form-fila">
+                <input type="text" name="nombre" placeholder="Nombre del Torneo" required>
+                <input type="text" name="deporte" placeholder="Deporte" required>
+                <input type="text" name="fecha" placeholder="Fecha o días" required>
+                <input type="text" name="descripcion" placeholder="Descripción breve" required>
+                <button type="submit" class="btn-agregar">+ Agregar Torneo</button>
+            </form>
+            <table>
+                <thead>
+                    <tr><th>Torneo</th><th>Deporte</th><th>Fecha</th><th>Descripción</th><th>Acción</th></tr>
+                </thead>
+                <tbody>
+                    {% for t in torneos %}
+                    <tr>
+                        <td><strong>{{ t.nombre }}</strong></td>
+                        <td>{{ t.deporte }}</td>
+                        <td>{{ t.fecha }}</td>
+                        <td>{{ t.descripcion }}</td>
+                        <td><a href="/eliminar_torneo/{{ t.id }}" class="btn-eliminar">Eliminar</a></td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+
+        <!-- Sección 3: Inscripciones -->
+        <div class="seccion-admin">
+            <h2>📋 Inscripciones y Certificados Médicos</h2>
+            <table>
+                <thead>
+                    <tr><th>Nombre</th><th>Edad</th><th>Teléfono</th><th>Disciplina</th><th>Certificado</th><th>Acción</th></tr>
+                </thead>
+                <tbody>
+                    {% for ins in inscripciones %}
+                    <tr>
+                        <td><strong>{{ ins.nombre }}</strong></td>
+                        <td>{{ ins.edad }} años</td>
+                        <td>{{ ins.telefono }}</td>
+                        <td>{{ ins.deporte }}</td>
+                        <td>
+                            {% if ins.certificado %}
+                            <a href="/static/certificados/{{ ins.certificado }}" target="_blank" class="btn-ver">Ver Archivo</a>
+                            {% else %}
+                            Sin archivo
+                            {% endif %}
+                        </td>
+                        <td><a href="/eliminar_inscripcion/{{ ins.id }}" class="btn-eliminar">Eliminar</a></td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+
+        <!-- Sección 4: Opiniones y Sugerencias -->
+        <div class="seccion-admin">
+            <h2>💬 Opiniones y Sugerencias de los Usuarios</h2>
+            {% if opiniones %}
+            <table>
+                <thead>
+                    <tr><th>Nombre</th><th>Comentario</th><th>Acción</th></tr>
+                </thead>
+                <tbody>
+                    {% for op in opiniones %}
+                    <tr>
+                        <td><strong>{{ op.nombre }}</strong></td>
+                        <td>{{ op.comentario }}</td>
+                        <td><a href="/eliminar_opinion/{{ op.id }}" class="btn-eliminar">Eliminar</a></td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+            {% else %}
+            <p style="color: #64748b; font-size: 14px;">Aún no hay opiniones registradas.</p>
+            {% endif %}
+        </div>
+    </main>
+</body>
+</html>
